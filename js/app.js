@@ -133,6 +133,22 @@
     updateProgress();
   }
 
+  function giftBlock(item) {
+    var tone = item.tone ? " tone-" + item.tone : "";
+    return '<div class="gift-art' + tone + '">' +
+      '<span class="gift-symbol">' + (item.symbol || "♡") + '</span>' +
+      '<span class="gift-tag">' + (item.tag || "UNA SORPRESA") + '</span>' +
+      '</div>';
+  }
+
+  function finalRoute() {
+    return '<div class="final-route">' +
+      '<div class="route-stop"><span class="route-number">01</span><div><strong>Passeig de Gràcia</strong><span>Pasear por Passeig de Gràcia y ver las luces navideñas.</span></div></div>' +
+      '<div class="route-stop"><span class="route-number">02</span><div><strong>Sagrada Família</strong><span>Continuar el paseo hasta la Sagrada Família.</span></div></div>' +
+      '<div class="route-stop"><span class="route-number">03</span><div><strong>Cena japonesa y vuelta</strong><span>Cenar japonés y volver.</span></div></div>' +
+      '</div>';
+  }
+
   function optionalDayImageBlock(item) {
     var dayLabel = String(item.day).padStart(2, "0");
     return '<div class="day-image-frame" data-day-image="' + dayLabel + '">' +
