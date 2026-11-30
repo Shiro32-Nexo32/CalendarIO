@@ -3,13 +3,13 @@ window.CALENDAR_CONTENT = {
   seasonYear: 2026,
   title: "Un diciembre para Lara",
   days: [
-    { day: 1, type: "gift", title: "Bubble Tea + crepes", kicker: "PRIMERA PARADA", body: "Un vale para ir juntos a tomar un Bubble Tea y comer crepes. La primera cita del calendario es nuestra.", symbol: "♡", tone: "berry", tag: "VALE POR UNA CITA" },
+    { day: 1, type: "gift", title: "Bubble Tea + crepes", kicker: "PRIMERA PARADA", body: "Un vale para ir juntos a tomar un Bubble Tea y comer crepes. Tú eliges cuándo lo canjeamos.", symbol: "♡", tone: "berry", tag: "VALE POR UNA CITA" },
     { day: 2, type: "photo", title: "Un recuerdo nuestro", kicker: "PEQUEÑOS MOMENTOS", body: "Hay momentos que merecen quedarse guardados. Aquí va una foto nuestra.", photo: "assets/photos/dia-02.jpg" },
     { day: 3, type: "gift", title: "Conguitos", kicker: "UN CLÁSICO ES UN CLÁSICO", body: "Una bolsa de Conguitos. Sin más misterio. A veces la felicidad viene en una bolsa pequeña.", symbol: "C", tone: "chocolate", tag: "REGALO" },
     { day: 4, type: "photo", title: "Otro trocito de nosotros", kicker: "ÁLBUM DE INVIERNO", body: "Una foto para volver a ese momento cada vez que quieras.", photo: "assets/photos/dia-04.jpg" },
     { day: 5, type: "gift", title: "Masaje nocturno", kicker: "MODO DESCANSO", body: "Un vale por un masaje nocturno después de un día largo. Tú solo tienes que ponerte cómoda.", symbol: "♡", tone: "plum", tag: "VALE POR UN MASAJE" },
     { day: 6, type: "photo", title: "Un día para recordar", kicker: "NUESTRO PEQUEÑO MUNDO", body: "Otra ventanita a uno de nuestros recuerdos favoritos.", photo: "assets/photos/dia-06.jpg" },
-    { day: 7, type: "gift", title: "Noche de Japo", kicker: "HOY SE CENA BIEN", body: "Un vale por ir a comer o cenar japonés juntos. Este vale también formará parte de nuestro plan navideño del día 24.", symbol: "✦", tone: "red", tag: "VALE POR UN JAPO" },
+    { day: 7, type: "gift", title: "Noche de Japo", kicker: "HOY SE CENA BIEN", body: "Un vale por ir a comer o cenar japonés juntos. Tú eliges cuándo lo canjeamos.", symbol: "✦", tone: "red", tag: "VALE POR UN JAPO" },
     { day: 8, type: "photo", title: "Una foto más", kicker: "MOMENTOS QUE SUMAN", body: "Porque nunca sobran las fotos de nosotros.", photo: "assets/photos/dia-08.jpg" },
     { day: 9, type: "gift", title: "Chocolate con fresa", kicker: "PLAN DULCE", body: "Un vale por chocolates con fresa de La Maquinista. Hay que ir a por ellos.", symbol: "♥", tone: "pink", tag: "VALE POR CHOCOLATES" },
     { day: 10, type: "photo", title: "Nuestro álbum", kicker: "CAPÍTULO DIEZ", body: "Un recuerdo más de los muchos que nos quedan por crear.", photo: "assets/photos/dia-10.jpg" },
@@ -25,7 +25,7 @@ window.CALENDAR_CONTENT = {
     { day: 20, type: "gift", title: "Una botella de Jagger", kicker: "BRINDIS PENDIENTE", body: "Una botella de Jagger para una ocasión que nos apetezca celebrar juntos.", symbol: "♦", tone: "dark", tag: "REGALO" },
     { day: 21, type: "gift", title: "Harry Potter", kicker: "NOCHE DE PELI", body: "Un vale para ver alguna película de Harry Potter juntos. Elegimos cuál y preparamos el plan.", symbol: "✦", tone: "blue", tag: "VALE POR UNA PELÍCULA" },
     { day: 22, type: "photo", title: "Otro recuerdo para la colección", kicker: "DOS DÍAS MÁS", body: "Porque nuestra historia tiene mucho más que 24 capítulos.", photo: "assets/photos/dia-22.jpg" },
-    { day: 23, type: "photo", title: "Un montón de nosotros", kicker: "CASI EL FINAL", body: "Una pequeña recopilación de fotos y momentos. Mañana nos espera el último capítulo.", photo: "assets/photos/dia-23.jpg", gallery: ["assets/photos/dia-23-2.jpg", "assets/photos/dia-23-3.jpg"] },
+    { day: 23, type: "photo", title: "Un montón de nosotros", kicker: "CASI EL FINAL", body: "Una pequeña recopilación de fotos y momentos que me encanta compartir contigo.", photo: "assets/photos/dia-23.jpg", gallery: ["assets/photos/dia-23-2.jpg", "assets/photos/dia-23-3.jpg"] },
     { day: 24, type: "final", title: "Nuestro gran plan navideño", kicker: "EL ÚLTIMO CAPÍTULO", body: "Un día para juntar los dos vales y convertirlos en un plan completo por Barcelona: primero Passeig de Gràcia para pasear y ver las luces, después la Sagrada Família, y terminar cenando japonés. El Bubble Tea + crepes y el Japo dejan de ser dos vales separados para convertirse en nuestra aventura navideña.", symbol: "✦", tone: "gold", tag: "UNA AVENTURA PARA LOS DOS" }
   ]
 };
