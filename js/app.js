@@ -182,6 +182,7 @@
     }
 
     modalDayLabel.textContent = "DÍA " + String(item.day).padStart(2, "0");
+    modalContent.classList.remove("has-custom-image");
     modalContent.innerHTML =
       '<p class="modal-kicker">' + item.kicker + '</p>' +
       '<h2 class="modal-title" id="modal-title">' + item.title + '</h2>' +
@@ -212,6 +213,7 @@
     image.onload = function () {
       frame.classList.remove("no-image");
       frame.classList.add("has-image");
+      modalContent.classList.add("has-custom-image");
     };
     image.onerror = function () {
       attempt += 1;
@@ -220,6 +222,7 @@
       } else {
         frame.classList.remove("has-image");
         frame.classList.add("no-image");
+        modalContent.classList.remove("has-custom-image");
       }
     };
 
