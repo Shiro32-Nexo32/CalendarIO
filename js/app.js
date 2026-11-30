@@ -188,34 +188,43 @@
       '<p class="modal-copy">' + item.body + '</p>' +
       media;
 
-    setupOptionalDayImage(item.day);
+    setupOptionalDayImage(item.day, item);
     if (item.type === "roulette") runRoulette();
   }
 
-  function setupOptionalDayImage(dayNumber) {
+  function setupOptionalDayImage(dayNumber, item) {
     var frame = modalContent.querySelector(".day-image-frame");
     if (!frame) return;
 
     var image = frame.querySelector(".day-image");
+    if (!image) return;
+
     var dayLabel = String(dayNumber).padStart(2, "0");
-    var extensions = ["jpg", "png", "webp", "jpeg"];
+    var candidates = [];
+    if (item && item.image) candidates.push(item.image);
+
+    ["webp", "jpg", "png", "jpeg"].forEach(function (extension) {
+      var candidate = "assets/day-images/day-" + dayLabel + "." + extension;
+      if (candidates.indexOf(candidate) === -1) candidates.push(candidate);
+    });
+
     var attempt = 0;
-
-    function tryNextFormat() {
-      if (attempt >= extensions.length) {
-        frame.classList.add("no-image");
-        return;
-      }
-      image.src = "assets/day-images/day-" + dayLabel + "." + extensions[attempt];
-      attempt += 1;
-    }
-
-    image.addEventListener("load", function () {
+    image.onload = function () {
+      frame.classList.remove("no-image");
       frame.classList.add("has-image");
-    }, { once: true });
+    };
+    image.onerror = function () {
+      attempt += 1;
+      if (attempt < candidates.length) {
+        image.src = candidates[attempt];
+      } else {
+        frame.classList.remove("has-image");
+        frame.classList.add("no-image");
+      }
+    };
 
-    image.addEventListener("error", tryNextFormat);
-    tryNextFormat();
+    frame.classList.remove("has-image", "no-image");
+    image.src = candidates[0];
   }
 
   function runRoulette() {
