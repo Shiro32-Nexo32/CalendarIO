@@ -73,9 +73,9 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
 .hero-panel {
   margin: 25px 0 43px;
-  min-height: 330px;
+  min-height: 420px;
   display: grid;
-  grid-template-columns: .78fr 1.22fr;
+  grid-template-columns: 1fr .9fr;
   overflow: hidden;
   border: 1px solid rgba(231, 215, 202, .2);
   background: linear-gradient(110deg, #34445a, #394c54);
@@ -125,11 +125,15 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
   letter-spacing: .08em;
 }
 .hero-detail span { color: #f0c3d5; font-size: 16px; font-weight: bold; margin-right: 5px; }
-.hero-art { min-width: 0; position: relative; overflow: hidden; min-height: 330px; }
+.hero-art {
+  min-width: 0; position: relative; overflow: hidden; min-height: 420px;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, rgba(39, 52, 72, .9), rgba(67, 72, 82, .7));
+}
 .hero-scene {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center 53%;
-  image-rendering: pixelated;
+  display: block; position: relative; width: auto; height: 100%;
+  max-width: 100%; max-height: 420px; object-fit: contain;
+  object-position: center; image-rendering: pixelated;
 }
 .hero-art::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
@@ -189,14 +193,18 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
   gap: 13px;
 }
 .door-tile {
-  width: 100%; min-width: 0; aspect-ratio: 180 / 230;
+  width: 100%; min-width: 0; aspect-ratio: 180 / 224;
   position: relative; overflow: hidden; cursor: pointer;
   padding: 0; border: 0; border-radius: 9px;
   background-color: #f4ead7;
-  background-image: url("../assets/cards/stardew-characters.svg");
-  background-repeat: no-repeat;
-  background-size: 600% 400%;
-  background-position: var(--card-x, 0%) var(--card-y, 0%);
+  background-image:
+    url("../assets/cards/cards-sheet.webp"),
+    url("../assets/cards/stardew-characters.svg");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 600% 400%, 600% 400%;
+  background-position:
+    var(--card-x, 0%) var(--card-y, 0%),
+    var(--card-x, 0%) var(--card-y, 0%);
   box-shadow: 0 5px 0 #46374d, 0 7px 14px rgba(8, 15, 28, .25);
   transition: transform .17s ease, filter .17s ease, box-shadow .17s ease;
 }
@@ -214,22 +222,23 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .door-tile.is-opened { box-shadow: 0 5px 0 #584263, 0 0 0 2px rgba(226, 177, 212, .46), 0 7px 16px rgba(8, 15, 28, .28); }
 .door-tile.is-final { box-shadow: 0 5px 0 #6a523e, 0 0 0 2px rgba(232, 199, 139, .75), 0 7px 18px rgba(8, 15, 28, .3); }
 .door-tile.is-final:hover:not(:disabled) { box-shadow: 0 10px 0 #6a523e, 0 0 18px rgba(232, 199, 139, .3); }
-.card-state {
-  position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%);
-  z-index: 2; white-space: nowrap;
-  color: #fff7e9; background: rgba(52, 43, 61, .83);
-  padding: 4px 7px; border: 1px solid rgba(251, 231, 214, .55);
-  font: 8px "Courier New", monospace; letter-spacing: .12em;
-  opacity: 0; transition: opacity .15s;
+.card-art {
+  position: absolute; inset: 0; z-index: 1;
+  display: block; width: 100%; height: 100%;
+  object-fit: fill; image-rendering: pixelated; pointer-events: none;
 }
-.door-tile.is-ready .card-state,
-.door-tile.is-opened .card-state,
-.door-tile.is-locked:hover .card-state { opacity: 1; }
-.card-type {
-  position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
-  z-index: 2; white-space: nowrap; color: #64485c;
-  background: rgba(248, 239, 220, .91); border: 1px solid rgba(128, 94, 110, .45);
-  padding: 3px 5px; font: 7px "Courier New", monospace; letter-spacing: .07em;
+.card-number {
+  position: absolute; z-index: 3; top: 8px; right: 9px;
+  min-width: 23px; padding: 3px 5px;
+  color: #51394e; background: rgba(250, 239, 218, .95);
+  border: 1px solid rgba(103, 69, 88, .65);
+  font: bold 12px "Courier New", monospace; text-align: center;
+  box-shadow: 1px 2px 0 rgba(62, 43, 61, .2);
+}
+.card-opened {
+  position: absolute; z-index: 3; bottom: 9px; right: 10px;
+  color: #a94072; font-size: 16px;
+  text-shadow: 1px 1px 0 #fff0df, -1px -1px 0 #fff0df;
 }
 .calendar-legend {
   display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
@@ -392,7 +401,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 }
 
 @media (max-width: 900px) {
-  .hero-panel { grid-template-columns: .8fr 1.2fr; }
+  .hero-panel { grid-template-columns: 1fr .9fr; }
   .hero-copy { padding-left: 29px; }
   .door-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 }
@@ -407,8 +416,8 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
   .hero-copy h1 { margin: 12px 0 9px; font-size: 43px; }
   .hero-subtitle { font-size: 12px; }
   .hero-detail { margin-top: 14px; padding-top: 7px; }
-  .hero-art { min-height: 205px; }
-  .hero-art-sign { top: 10px; right: 10px; font-size: 9px; }
+  .hero-art { min-height: 340px; }\n  .hero-scene { max-height: 340px; }
+  
   .section-heading { align-items: stretch; flex-direction: column; gap: 12px; }
   .section-heading h2 { font-size: 26px; }
   .progress-card { width: 100%; flex-basis: auto; }
