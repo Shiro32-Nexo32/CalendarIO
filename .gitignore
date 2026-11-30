@@ -1,6 +1,7 @@
-# Fotos personales: se incorporan solo al paquete local de entrega.
+# Fotos y música personales: se añaden solo a la copia local para el ZIP final.
 assets/photos/*
 !assets/photos/README.md
+assets/audio/*.mp3
 
 # Paquetes locales y archivos del sistema.
 dist/
