@@ -2,7 +2,9 @@
   "use strict";
 
   var content = window.CALENDAR_CONTENT;
-  var storageKey = "calendar-io-lara-" + content.seasonYear;
+  var params = new URLSearchParams(window.location.search);
+  var devMode = params.get("dev") === "1";
+  var storageKey = "calendar-io-lara-" + content.seasonYear + (devMode ? "-dev" : "");
   var openedDays = [];
   var storageAvailable = true;
   var toastTimer = null;
@@ -10,7 +12,6 @@
   var grid = document.getElementById("door-grid");
   var progressNumber = document.getElementById("progress-number");
   var progressFill = document.getElementById("progress-fill");
-  var progressCaption = document.getElementById("progress-caption");
   var calendarStatus = document.getElementById("calendar-status");
   var introScreen = document.getElementById("intro-screen");
   var startButton = document.getElementById("start-button");
@@ -21,17 +22,18 @@
   var modalDayLabel = document.getElementById("modal-day-label");
   var modalClose = document.getElementById("modal-close");
   var toast = document.getElementById("toast");
+  var devToolbar = document.getElementById("dev-toolbar");
+  var devReset = document.getElementById("dev-reset");
 
   function readProgress() {
     try {
       var saved = window.localStorage.getItem(storageKey);
-      if (saved) {
-        var parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.openedDays)) {
-          openedDays = parsed.openedDays.filter(function (day) {
-            return Number.isInteger(day) && day >= 1 && day <= 24;
-          });
-        }
+      if (!saved) return;
+      var parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.openedDays)) {
+        openedDays = parsed.openedDays.filter(function (day) {
+          return Number.isInteger(day) && day >= 1 && day <= 24;
+        });
       }
     } catch (error) {
       storageAvailable = false;
@@ -49,18 +51,17 @@
       storageAvailable = true;
     } catch (error) {
       storageAvailable = false;
-      showToast("El navegador no ha permitido guardar el progreso.");
+      showToast("El navegador no ha podido guardar el progreso.");
     }
   }
 
   function unlockedCount() {
+    if (devMode) return 24;
     var now = new Date();
-    var year = now.getFullYear();
-    var month = now.getMonth();
-    if (year < content.seasonYear) return 0;
-    if (year > content.seasonYear) return 24;
-    if (month < 11) return 0;
-    if (month > 11) return 24;
+    if (now.getFullYear() < content.seasonYear) return 0;
+    if (now.getFullYear() > content.seasonYear) return 24;
+    if (now.getMonth() < 11) return 0;
+    if (now.getMonth() > 11) return 24;
     return Math.max(0, Math.min(24, now.getDate()));
   }
 
@@ -69,55 +70,60 @@
   }
 
   function showToast(message) {
-    if (!toast) return;
     toast.textContent = message;
     toast.classList.add("is-visible");
     if (toastTimer) window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(function () {
       toast.classList.remove("is-visible");
-    }, 2600);
+    }, 3200);
   }
 
   function updateProgress() {
     var total = openedDays.length;
     progressNumber.textContent = total + " / 24";
     progressFill.style.width = ((total / 24) * 100) + "%";
-    if (total === 0) progressCaption.textContent = "Tu historia acaba de empezar";
-    else if (total < 24) progressCaption.textContent = total === 1 ? "Una puerta descubierta" : "Un montón de recuerdos por descubrir";
-    else progressCaption.textContent = "Has descubierto los 24 capítulos ♥";
 
+    if (devMode) {
+      calendarStatus.textContent = "El calendario empieza el 1 de diciembre. La primera puerta se iluminará mañana.";
+      return;
+    }
+
+    var now = new Date();
     var available = unlockedCount();
     if (available === 0) {
       calendarStatus.textContent = "El calendario empieza el 1 de diciembre. La primera puerta se iluminará mañana.";
     } else if (available === 24) {
-      calendarStatus.textContent = "¡Ya están disponibles las 24 puertas! Puedes volver a cualquiera de ellas.";
+      calendarStatus.textContent = "Ya están disponibles las 24 cartas. Puedes volver a cualquiera de ellas.";
     } else {
-      calendarStatus.textContent = "Ya puedes abrir hasta el día " + String(available).padStart(2, "0") + ". Los anteriores siempre estarán disponibles.";
+      calendarStatus.textContent = "Ya puedes descubrir hasta el día " + String(available).padStart(2, "0") + ".";
     }
   }
 
   function renderDoors() {
     var available = unlockedCount();
     grid.innerHTML = "";
-    content.days.forEach(function (item) {
+
+    content.days.forEach(function (item, index) {
       var unlocked = item.day <= available;
       var opened = dayIsOpened(item.day);
       var button = document.createElement("button");
-      var classes = ["door-tile"];
+      var classes = ["door-tile", "playing-card"];
+
       if (!unlocked) classes.push("is-locked");
       else if (opened) classes.push("is-opened");
       else classes.push("is-ready");
       if (item.type === "final") classes.push("is-final");
+
       button.className = classes.join(" ");
       button.type = "button";
       button.disabled = !unlocked;
-      button.setAttribute("aria-label", "Día " + item.day + (unlocked ? (opened ? ", volver a ver" : ", abrir sorpresa") : ", bloqueado"));
-      var symbol = item.type === "photo" ? "♥" : (item.type === "final" ? "✦" : (item.symbol || "✧"));
+      button.style.setProperty("--card-col", String(index % 6));
+      button.style.setProperty("--card-row", String(Math.floor(index / 6)));
+      button.setAttribute("aria-label", "Día " + item.day + (unlocked ? (opened ? ", volver a ver" : ", abrir carta") : ", carta bloqueada"));
       button.innerHTML =
-        '<span class="door-symbol" aria-hidden="true">' + symbol + '</span>' +
-        '<span class="door-number">' + String(item.day).padStart(2, "0") + '</span>' +
-        '<span class="door-day-label">' + (opened ? "DESCUBIERTO" : (unlocked ? "ABRIR" : "DÍA")) + '</span>' +
-        '<span class="door-knob" aria-hidden="true"></span>';
+        '<span class="card-state">' + (opened ? "DESCUBIERTA" : (unlocked ? "ABRIR" : "BLOQUEADA")) + '</span>' +
+        (item.type === "photo" ? '<span class="card-type">♥ RECUERDO</span>' : (item.type === "final" ? '<span class="card-type">✦ FINAL</span>' : '<span class="card-type">✧ SORPRESA</span>'));
+
       if (unlocked) {
         button.addEventListener("click", function () { openDay(item.day); });
       }
@@ -143,8 +149,8 @@
 
   function finalRoute() {
     return '<div class="final-route">' +
-      '<div class="route-stop"><span class="route-number">01</span><div><strong>Passeig de Gràcia</strong><span>Paseamos juntos y disfrutamos de las luces navideñas. Aquí encaja nuestro Bubble Tea + crepes.</span></div></div>' +
-      '<div class="route-stop"><span class="route-number">02</span><div><strong>Sagrada Família</strong><span>Seguimos el paseo hasta la Sagrada Família y vemos el ambiente navideño.</span></div></div>' +
+      '<div class="route-stop"><span class="route-number">01</span><div><strong>Passeig de Gràcia</strong><span>Paseamos juntos y vemos las luces navideñas. Aquí encaja nuestro Bubble Tea + crepes.</span></div></div>' +
+      '<div class="route-stop"><span class="route-number">02</span><div><strong>Sagrada Família</strong><span>Seguimos el paseo hasta la Sagrada Família.</span></div></div>' +
       '<div class="route-stop"><span class="route-number">03</span><div><strong>Cena japonesa y vuelta</strong><span>Canjeamos el vale del Japo, cenamos juntos y volvemos a casa.</span></div></div>' +
       '</div><div class="voucher-ribbon">DOS VALES · UN PLAN PARA LOS DOS</div>';
   }
@@ -155,18 +161,18 @@
       return '<div class="roulette-item">' + product + '</div>';
     }).join("");
     return '<div class="roulette-box">' +
-      '<div class="roulette-heading">RULETA DE PRODUCTOS · EDICIÓN ESPECIAL</div>' +
+      '<div class="roulette-heading">RULETA DE PRODUCTOS</div>' +
       '<div class="roulette-window"><div class="roulette-track" id="roulette-track">' + rows + '</div></div>' +
       '<div class="roulette-pointer">▼</div>' +
-      '<div class="roulette-result" id="roulette-result">A VER QUÉ DICE LA SUERTE…</div>' +
-      '<div class="roulette-caption">La ruleta ya tiene algo preparado para ti.</div>' +
+      '<div class="roulette-result" id="roulette-result">A VER QUÉ TOCA…</div>' +
+      '<div class="roulette-caption">Premio preparado para ti.</div>' +
       '</div>';
   }
 
   function renderModal(item) {
     var media = "";
     if (item.type === "photo") {
-      media = photoBlock(item.photo, "Aquí va vuestra foto", "Añade el recuerdo correspondiente en assets/photos para la versión de entrega.");
+      media = photoBlock(item.photo, "Aquí va vuestra foto", "Añade este recuerdo en assets/photos.");
       if (item.gallery && item.gallery.length) {
         media += '<div class="photo-gallery">' +
           photoBlock(item.gallery[0], "Otro recuerdo", "Foto 2") +
@@ -174,7 +180,7 @@
           '</div>';
       }
     } else if (item.photo) {
-      media = photoBlock(item.photo, item.day === 13 ? "Fotografía del Nunchuk de Wii" : "Imagen prototípica del Boo Basket", "Esta imagen se añadirá a la copia local antes de preparar el ZIP.");
+      media = photoBlock(item.photo, item.day === 13 ? "Nunchuk de Wii" : "Boo Basket", "Añade la imagen en assets/photos.");
     } else if (item.type === "roulette") {
       media = rouletteBlock();
     } else if (item.type === "final") {
@@ -189,14 +195,12 @@
       '<h2 class="modal-title" id="modal-title">' + item.title + '</h2>' +
       '<p class="modal-copy">' + item.body + '</p>' +
       media;
-    var images = modalContent.querySelectorAll(".photo-frame img");
-    images.forEach(function (img) {
+
+    modalContent.querySelectorAll(".photo-frame img").forEach(function (img) {
       img.addEventListener("error", function () {
         img.parentElement.classList.add("is-missing");
       }, { once: true });
-      if (img.complete && img.naturalWidth === 0) {
-        img.parentElement.classList.add("is-missing");
-      }
+      if (img.complete && img.naturalWidth === 0) img.parentElement.classList.add("is-missing");
     });
 
     if (item.type === "roulette") runRoulette();
@@ -206,30 +210,24 @@
     var track = document.getElementById("roulette-track");
     var result = document.getElementById("roulette-result");
     if (!track || !result) return;
-    window.setTimeout(function () {
-      track.style.transform = "translateY(-396px)";
-    }, 180);
+    window.setTimeout(function () { track.style.transform = "translateY(-396px)"; }, 180);
     window.setTimeout(function () {
       result.textContent = "¡EYELINER! ♥";
       result.classList.add("is-winner");
-      if (window.CalendarAudio) window.CalendarAudio.effect("special");
     }, 3900);
   }
 
   function openDay(dayNumber) {
     var item = content.days.find(function (entry) { return entry.day === dayNumber; });
-    if (!item) return;
-    if (dayNumber > unlockedCount()) {
-      showToast("Esta puerta todavía está esperando su día.");
-      return;
-    }
+    if (!item || dayNumber > unlockedCount()) return;
+
     if (!dayIsOpened(dayNumber)) {
       openedDays.push(dayNumber);
       openedDays.sort(function (a, b) { return a - b; });
       saveProgress();
       renderDoors();
     }
-    if (window.CalendarAudio) window.CalendarAudio.effect(item.type === "final" ? "special" : "open");
+
     renderModal(item);
     modalBackdrop.hidden = false;
     document.body.classList.add("modal-open");
@@ -243,18 +241,18 @@
 
   function updateSoundButton(active) {
     soundToggle.setAttribute("aria-pressed", active ? "true" : "false");
-    soundLabel.textContent = active ? "SONIDO ON" : "SONIDO OFF";
-    soundToggle.setAttribute("aria-label", active ? "Silenciar sonidos" : "Activar sonido");
+    soundLabel.textContent = active ? "MÚSICA ON" : "MÚSICA OFF";
+    soundToggle.setAttribute("aria-label", active ? "Pausar música" : "Activar música");
   }
 
   startButton.addEventListener("click", async function () {
     introScreen.classList.add("is-hidden");
-    var started = window.CalendarAudio ? await window.CalendarAudio.start() : false;
-    updateSoundButton(started);
-    if (!storageAvailable) {
-      showToast("El navegador puede no conservar el progreso entre sesiones.");
+    var result = window.CalendarAudio ? await window.CalendarAudio.start() : { ok: false };
+    updateSoundButton(result.ok);
+    if (result.ok) {
+      showToast("Bienvenida, Lara ♥");
     } else {
-      showToast("El pueblo te estaba esperando, Lara ♥");
+      showToast("Cuando tengas el MP3, ponlo en assets/audio/christmas-bells.mp3.");
     }
   });
 
@@ -264,9 +262,9 @@
       window.CalendarAudio.stop();
       updateSoundButton(false);
     } else {
-      var started = await window.CalendarAudio.start();
-      updateSoundButton(started);
-      if (!started) showToast("Este navegador no ha permitido activar el sonido.");
+      var result = await window.CalendarAudio.start();
+      updateSoundButton(result.ok);
+      if (!result.ok) showToast("Falta assets/audio/christmas-bells.mp3.");
     }
   });
 
@@ -277,6 +275,16 @@
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !modalBackdrop.hidden) closeModal();
   });
+
+  if (devMode) {
+    devToolbar.hidden = false;
+    devReset.addEventListener("click", function () {
+      openedDays = [];
+      try { window.localStorage.removeItem(storageKey); } catch (error) { storageAvailable = false; }
+      renderDoors();
+      showToast("Prueba reiniciada. El progreso real de Lara no se ha tocado.");
+    });
+  }
 
   readProgress();
   renderDoors();
