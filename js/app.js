@@ -133,27 +133,11 @@
     updateProgress();
   }
 
-  function photoBlock(path, label, detail) {
-    return '<div class="photo-frame">' +
-      '<img src="' + path + '" alt="' + label + '">' +
-      '<div class="photo-placeholder"><span class="placeholder-heart">♡</span><strong>' + label + '</strong><span>' + detail + '</span></div>' +
+  function optionalDayImageBlock(item) {
+    var dayLabel = String(item.day).padStart(2, "0");
+    return '<div class="day-image-frame" data-day-image="' + dayLabel + '">' +
+      '<img class="day-image" alt="Imagen del día ' + dayLabel + '" loading="eager">' +
       '</div>';
-  }
-
-  function giftBlock(item) {
-    var tone = item.tone ? " tone-" + item.tone : "";
-    return '<div class="gift-art' + tone + '">' +
-      '<span class="gift-symbol">' + (item.symbol || "♡") + '</span>' +
-      '<span class="gift-tag">' + (item.tag || "UNA SORPRESA") + '</span>' +
-      '</div>';
-  }
-
-  function finalRoute() {
-    return '<div class="final-route">' +
-      '<div class="route-stop"><span class="route-number">01</span><div><strong>Passeig de Gràcia</strong><span>Paseamos juntos y vemos las luces navideñas. Aquí encaja nuestro Bubble Tea + crepes.</span></div></div>' +
-      '<div class="route-stop"><span class="route-number">02</span><div><strong>Sagrada Família</strong><span>Seguimos el paseo hasta la Sagrada Família.</span></div></div>' +
-      '<div class="route-stop"><span class="route-number">03</span><div><strong>Cena japonesa y vuelta</strong><span>Canjeamos el vale del Japo, cenamos juntos y volvemos a casa.</span></div></div>' +
-      '</div><div class="voucher-ribbon">DOS VALES · UN PLAN PARA LOS DOS</div>';
   }
 
   function rouletteBlock() {
@@ -171,23 +155,14 @@
   }
 
   function renderModal(item) {
-    var media = "";
-    if (item.type === "photo") {
-      media = photoBlock(item.photo, "Aquí va vuestra foto", "Añade este recuerdo en assets/photos.");
-      if (item.gallery && item.gallery.length) {
-        media += '<div class="photo-gallery">' +
-          photoBlock(item.gallery[0], "Otro recuerdo", "Foto 2") +
-          photoBlock(item.gallery[1], "Y otro más", "Foto 3") +
-          '</div>';
-      }
-    } else if (item.photo) {
-      media = photoBlock(item.photo, item.day === 13 ? "Nunchuk de Wii" : "Boo Basket", "Añade la imagen en assets/photos.");
+    var media = optionalDayImageBlock(item);
+
+    if (item.type === "gift") {
+      media += giftBlock(item);
     } else if (item.type === "roulette") {
-      media = rouletteBlock();
+      media += rouletteBlock();
     } else if (item.type === "final") {
-      media = giftBlock(item) + finalRoute();
-    } else {
-      media = giftBlock(item);
+      media += giftBlock(item) + finalRoute();
     }
 
     modalDayLabel.textContent = "DÍA " + String(item.day).padStart(2, "0");
@@ -197,14 +172,34 @@
       '<p class="modal-copy">' + item.body + '</p>' +
       media;
 
-    modalContent.querySelectorAll(".photo-frame img").forEach(function (img) {
-      img.addEventListener("error", function () {
-        img.parentElement.classList.add("is-missing");
-      }, { once: true });
-      if (img.complete && img.naturalWidth === 0) img.parentElement.classList.add("is-missing");
-    });
-
+    setupOptionalDayImage(item.day);
     if (item.type === "roulette") runRoulette();
+  }
+
+  function setupOptionalDayImage(dayNumber) {
+    var frame = modalContent.querySelector(".day-image-frame");
+    if (!frame) return;
+
+    var image = frame.querySelector(".day-image");
+    var dayLabel = String(dayNumber).padStart(2, "0");
+    var extensions = ["jpg", "png", "webp", "jpeg"];
+    var attempt = 0;
+
+    function tryNextFormat() {
+      if (attempt >= extensions.length) {
+        frame.classList.add("no-image");
+        return;
+      }
+      image.src = "assets/day-images/day-" + dayLabel + "." + extensions[attempt];
+      attempt += 1;
+    }
+
+    image.addEventListener("load", function () {
+      frame.classList.add("has-image");
+    }, { once: true });
+
+    image.addEventListener("error", tryNextFormat);
+    tryNextFormat();
   }
 
   function runRoulette() {
