@@ -24,3 +24,7 @@ Cuando prepares el paquete para Lara, copia aquí los archivos con estos nombres
 Admite JPG, PNG o WEBP: si cambias la extensión, actualiza también la ruta en `js/content.js`.
 
 Las fotos que se copien aquí no se incluirán en commits, pero sí en el ZIP local de entrega si ejecutas `prepare-delivery.ps1`.
+
+
+## Música de fondo
+Añade el MP3 elegido en `assets/audio/christmas-bells.mp3`. Consulta `assets/audio/README.md`. Las pistas MP3 se excluyen del repositorio público mediante `.gitignore`.
