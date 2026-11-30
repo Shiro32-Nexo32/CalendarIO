@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172536">
-  <meta name="description" content="Un pequeño calendario de adviento de Raül para Lara.">
-  <title>Un diciembre para Lara</title>
+  <meta name="theme-color" content="#1b263d">
+  <meta name="description" content="Diciembre para Lara, de Raül.">
+  <title>Diciembre para Lara ♥</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/cat.svg">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/content.js"></script>
@@ -13,17 +13,19 @@
   <script defer src="js/app.js"></script>
 </head>
 <body>
+  <audio id="ambient-audio" src="assets/audio/christmas-bells.mp3" loop preload="none"></audio>
+
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Calendario de Lara, inicio">
+      <a class="brand" href="#" aria-label="Diciembre para Lara">
         <span class="brand-mark">♥</span>
-        <span class="brand-name">CALENDAR<span>IO</span></span>
+        <span class="brand-name">DICIEMBRE <span>♥</span> LARA</span>
       </a>
       <div class="topbar-right">
-        <span class="season-label"><span class="season-dot"></span> INVIERNO 2026</span>
-        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activar sonido">
+        <span class="season-label">INVIERNO 2026</span>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activar música">
           <span class="sound-icon" aria-hidden="true">♫</span>
-          <span id="sound-label">SONIDO OFF</span>
+          <span id="sound-label">MÚSICA OFF</span>
         </button>
       </div>
     </header>
@@ -31,82 +33,66 @@
     <main>
       <section class="hero-panel" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> UNA PEQUEÑA AVENTURA NAVIDEÑA <span class="eyebrow-line"></span></div>
-          <h1 id="hero-title">Un diciembre<br><span>para Lara</span></h1>
-          <p class="hero-subtitle">24 días, un montón de pequeñas sorpresas<br>y alguien que ha pensado mucho en ti.</p>
-          <div class="signature">Hecho con cariño por <strong>Raül</strong> <span class="signature-heart">♥</span></div>
-          <div class="hero-chips">
-            <span>✦ 24 sorpresas</span>
-            <span>♡ 12 recuerdos</span>
-            <span>♧ 1 aventura</span>
-          </div>
+          <p class="eyebrow">UN REGALO PARA TI</p>
+          <h1 id="hero-title">Diciembre<br><span>para Lara</span></h1>
+          <p class="hero-subtitle">De Raül, con cariño. <span>♥</span></p>
+          <div class="hero-detail"><span>24</span> cartas · 24 días</div>
         </div>
-        <div class="hero-art" aria-label="Pueblo invernal pixel art">
-          <img src="assets/images/winter-village.svg" alt="" class="village-art">
-          <img src="assets/images/cat.svg" alt="" class="hero-cat">
-          <span class="hero-sparkle sparkle-one">✦</span>
-          <span class="hero-sparkle sparkle-two">✧</span>
-          <span class="hero-sparkle sparkle-three">♥</span>
-          <span class="art-caption">un lugar calentito en mitad del invierno</span>
+        <div class="hero-art">
+          <img src="assets/images/cozy-winter.svg" alt="Una cafetería nevada con gatos, un conejito y chocolate caliente" class="hero-scene">
+          <div class="hero-art-sign">un invierno para Lara <span>♥</span></div>
         </div>
       </section>
 
       <section class="calendar-section" aria-labelledby="calendar-title">
         <div class="section-heading">
           <div>
-            <div class="eyebrow section-eyebrow">EL TABLÓN DEL PUEBLO</div>
-            <h2 id="calendar-title">Tu calendario de adviento</h2>
-            <p class="section-description">Cada día aparece una nueva puertecita. Las que ya has abierto siempre estarán aquí.</p>
+            <p class="eyebrow">EL CALENDARIO</p>
+            <h2 id="calendar-title">Elige una carta</h2>
           </div>
           <div class="progress-card" aria-live="polite">
-            <div class="progress-topline"><span>AVENTURA</span><strong id="progress-number">0 / 24</strong></div>
+            <div class="progress-topline"><span>DESCUBIERTAS</span><strong id="progress-number">0 / 24</strong></div>
             <div class="progress-track"><span id="progress-fill"></span></div>
-            <div class="progress-caption" id="progress-caption">Tu historia acaba de empezar</div>
           </div>
+        </div>
+
+        <div class="dev-toolbar" id="dev-toolbar" hidden>
+          <span><b>DEV MODE</b> · Las 24 cartas están desbloqueadas</span>
+          <button id="dev-reset" type="button">REINICIAR PRUEBA</button>
         </div>
 
         <div class="calendar-note">
-          <span class="note-icon">✦</span>
-          <span id="calendar-status">Las puertas se irán iluminando día a día.</span>
-          <span class="note-decoration">♠ ♥ ♦ ♣</span>
+          <span class="note-heart">♥</span>
+          <span id="calendar-status">El calendario empieza el 1 de diciembre. La primera puerta se iluminará mañana.</span>
         </div>
 
-        <div class="door-grid" id="door-grid" aria-label="Las 24 puertas del calendario"></div>
+        <div class="door-grid" id="door-grid" aria-label="Las 24 cartas del calendario"></div>
+
         <div class="calendar-legend">
-          <span><i class="legend-dot legend-locked"></i> Aún no toca</span>
-          <span><i class="legend-dot legend-ready"></i> Lista para abrir</span>
-          <span><i class="legend-dot legend-open"></i> Ya descubierta</span>
+          <span><i class="legend-dot legend-locked"></i> Todavía no</span>
+          <span><i class="legend-dot legend-ready"></i> Lista</span>
+          <span><i class="legend-dot legend-open"></i> Descubierta</span>
         </div>
-      </section>
-
-      <section class="postscript">
-        <div class="postscript-cat"><img src="assets/images/cat.svg" alt=""></div>
-        <div>
-          <p class="postscript-title">Guarda un poquito de magia para cada día.</p>
-          <p class="postscript-copy">No hay prisa. El pueblo te espera cuando quieras volver.</p>
-        </div>
-        <span class="postscript-heart">♥</span>
       </section>
     </main>
 
     <footer class="footer">
-      <span>RAÜL <span class="footer-heart">♥</span> LARA</span>
-      <span>HECHO A MANO, PIXEL A PIXEL</span>
-      <span class="footer-suits">♠ ♥ ♦ ♣</span>
+      <span>RAÜL <b>♥</b> LARA</span>
+      <span>24 DÍAS JUNTOS</span>
     </footer>
   </div>
 
   <div class="intro-screen" id="intro-screen">
-    <div class="intro-stars" aria-hidden="true">✦　✧　·　✦　·　♡　✧</div>
     <div class="intro-card">
-      <div class="intro-cat"><img src="assets/images/cat.svg" alt=""></div>
-      <p class="eyebrow">EL INVIERNO HA LLEGADO</p>
+      <div class="intro-scene">
+        <img src="assets/images/cozy-winter.svg" alt="">
+      </div>
+      <p class="eyebrow">UN DETALLE PARA TI</p>
       <h2>Hola, Lara <span>♥</span></h2>
-      <p class="intro-text">He preparado un rinconcito para ti.<br>Hay 24 puertas esperando a que llegue su día.</p>
-      <button class="primary-button" id="start-button" type="button">ENTRAR EN EL PUEBLO <span>→</span></button>
-      <p class="intro-signature">de Raül, con mucho cariño</p>
+      <p class="intro-text">He preparado 24 pequeñas sorpresas.<br>Una para cada día de diciembre.</p>
+      <button class="primary-button" id="start-button" type="button">ABRIR EL CALENDARIO <span>→</span></button>
+      <p class="intro-signature">de Raül para Lara</p>
     </div>
-    <div class="intro-hill"></div>
   </div>
 
   <div class="modal-backdrop" id="modal-backdrop" hidden>
