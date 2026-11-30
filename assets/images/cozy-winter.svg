@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#33435e"/><stop offset="1" stop-color="#758b9b"/></linearGradient><linearGradient id="window" x2="0" y2="1"><stop stop-color="#ffd994"/><stop offset="1" stop-color="#e8a86f"/></linearGradient></defs>
+<g shape-rendering="crispEdges">
+<rect width="960" height="520" fill="url(#sky)"/>
+<path d="M0 340h960v180H0z" fill="#e8e9dd"/>
+<g fill="#f6f1e6"><rect x="80" y="70" width="12" height="12"/><rect x="230" y="40" width="9" height="9"/><rect x="430" y="98" width="10" height="10"/><rect x="730" y="54" width="12" height="12"/><rect x="870" y="120" width="8" height="8"/></g>
+<path d="M0 185l95 0 55-75 50 75h65l50-90 66 90h72l67-112 67 112h80l54-74 52 74h82l55-90 62 90h80v210H0z" fill="#334b4e"/>
+<path d="M0 206l80 0 70-92 58 92h70l66-106 58 106h70l67-120 71 120h68l58-92 63 92h80l61-108 65 108h80v180H0z" fill="#49645b"/>
+<g fill="#eaf0e8"><path d="M62 181l88-67 58 92H80zM285 179l59-91 58 106H285zM546 179l67-120 71 120zM770 181l63-92 65 92z"/></g>
+<!-- cozy cafe stall -->
+<rect x="225" y="208" width="520" height="220" fill="#765346" stroke="#463949" stroke-width="9"/>
+<rect x="250" y="230" width="470" height="160" fill="#8a6658"/>
+<path d="M205 220l280-158 280 158z" fill="#604b67" stroke="#3c354f" stroke-width="8"/>
+<path d="M225 216l260-145 260 145" fill="none" stroke="#f1e7dc" stroke-width="14"/>
+<rect x="295" y="250" width="185" height="105" fill="url(#window)" stroke="#4b3b4d" stroke-width="8"/>
+<rect x="498" y="250" width="185" height="105" fill="url(#window)" stroke="#4b3b4d" stroke-width="8"/>
+<path d="M387 250v105M295 302h185M590 250v105M498 302h185" stroke="#705164" stroke-width="9"/>
+<g fill="#ffe8b0"><rect x="318" y="268" width="25" height="28"/><rect x="433" y="316" width="28" height="23"/><rect x="525" y="265" width="25" height="29"/><rect x="630" y="314" width="26" height="25"/></g>
+<!-- garland and warm lights -->
+<path d="M245 230q60 22 120 0t120 0 120 0 120 0" fill="none" stroke="#52795b" stroke-width="12"/>
+<g fill="#f6cf87"><rect x="277" y="235" width="9" height="18"/><rect x="354" y="241" width="9" height="18"/><rect x="446" y="235" width="9" height="18"/><rect x="535" y="241" width="9" height="18"/><rect x="622" y="235" width="9" height="18"/></g>
+<!-- wooden serving counter -->
+<rect x="175" y="365" width="610" height="50" fill="#63484b" stroke="#3f3448" stroke-width="8"/>
+<rect x="190" y="371" width="580" height="12" fill="#af7960"/>
+<rect x="215" y="415" width="530" height="34" fill="#705153"/>
+<g fill="#e8b66f"><rect x="245" y="395" width="15" height="10"/><rect x="700" y="395" width="15" height="10"/></g>
+<!-- cups of hot chocolate -->
+<g><rect x="390" y="330" width="47" height="42" rx="4" fill="#eee0cb" stroke="#594456" stroke-width="5"/><rect x="398" y="321" width="31" height="11" fill="#734e4c"/><path d="M437 339h15v23h-15" fill="none" stroke="#eee0cb" stroke-width="8"/><path d="M405 307q-12-14 0-27m19 27q-12-14 0-27" fill="none" stroke="#f7e7ce" stroke-width="5"/></g>
+<g><rect x="465" y="335" width="48" height="39" rx="4" fill="#e7d9cb" stroke="#594456" stroke-width="5"/><rect x="473" y="325" width="32" height="12" fill="#68454c"/><path d="M513 343h14v22h-14" fill="none" stroke="#e7d9cb" stroke-width="8"/><path d="M480 310q-10-13 0-25m18 25q-10-13 0-25" fill="none" stroke="#f7e7ce" stroke-width="5"/></g>
+<!-- orange cat curled up -->
+<g><path d="M610 385l-5-35 20 14 20-12 18 21 6 32h-59z" fill="#d49a6b" stroke="#4d3c4d" stroke-width="6"/><rect x="627" y="365" width="6" height="7" fill="#49384a"/><rect x="647" y="365" width="6" height="7" fill="#49384a"/><path d="M634 380h15" stroke="#9c5f63" stroke-width="5"/><path d="M663 386q32 0 26-28" fill="none" stroke="#d49a6b" stroke-width="12"/></g>
+<!-- little gray cat at the counter -->
+<g><path d="M270 381l-4-27 17 12 16-15 18 20v31h-48z" fill="#9da5ab" stroke="#4e4557" stroke-width="6"/><rect x="282" y="377" width="5" height="6" fill="#46384b"/><rect x="300" y="377" width="5" height="6" fill="#46384b"/><path d="M288 390h12" stroke="#bd798b" stroke-width="4"/></g>
+<!-- bunny -->
+<g><path d="M535 420l-9-62 18 12 8 42 18-42 17-10-10 61" fill="#f3e5cf" stroke="#5b4a59" stroke-width="5"/><ellipse cx="558" cy="405" rx="35" ry="25" fill="#f3e5cf" stroke="#5b4a59" stroke-width="5"/><rect x="545" y="400" width="5" height="6" fill="#49384a"/><rect x="565" y="400" width="5" height="6" fill="#49384a"/><rect x="555" y="411" width="8" height="5" fill="#c78693"/></g>
+<!-- holly and flowers -->
+<g fill="#4e785d"><path d="M210 337l20-24 19 24-22 12zM226 337l-4-30 28 21-15 18zM715 345l18-25 20 24-19 12z"/></g>
+<g fill="#bd5b69"><rect x="226" y="336" width="10" height="10"/><rect x="240" y="326" width="10" height="10"/><rect x="740" y="341" width="10" height="10"/></g>
+<!-- snow on ground -->
+<path d="M0 454h960v66H0z" fill="#f0eee4"/><path d="M0 455h240v10H0zm380 0h220v10H380zm700 0h-190v10h190z" fill="#cedbd5"/>
+<g fill="#fff"><rect x="70" y="470" width="9" height="9"/><rect x="150" y="486" width="7" height="7"/><rect x="300" y="477" width="10" height="10"/><rect x="822" y="468" width="8" height="8"/><rect x="900" y="492" width="10" height="10"/></g>
+</g></svg>
