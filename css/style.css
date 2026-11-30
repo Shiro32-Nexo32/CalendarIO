@@ -196,9 +196,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
   background-image: url("../assets/cards/stardew-characters.svg");
   background-repeat: no-repeat;
   background-size: 600% 400%;
-  background-position:
-    calc(var(--card-col, 0) * 20%)
-    calc(var(--card-row, 0) * 33.333333%);
+  background-position: var(--card-x, 0%) var(--card-y, 0%);
   box-shadow: 0 5px 0 #46374d, 0 7px 14px rgba(8, 15, 28, .25);
   transition: transform .17s ease, filter .17s ease, box-shadow .17s ease;
 }
