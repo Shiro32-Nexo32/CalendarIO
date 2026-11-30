@@ -1,40 +1,26 @@
-# Imágenes dentro de cada sorpresa
+# Imágenes interiores de cada día
 
-Cada imagen aparece dentro de la ventana que se abre al pulsar una carta. No se utiliza en la portada ni en los retratos exteriores.
+Las imágenes aparecen dentro de la ventana que se abre al pulsar una carta, nunca en la portada ni en los retratos exteriores.
 
-## Imágenes incluidas en CalendarIO-assets-completo.zip
+El paquete local `CalendarIO-assets-completos-24-dias.zip` incluye una imagen para cada día, desde `day-01.webp` hasta `day-24.webp`.
 
-| Día | Imagen | Contenido |
-|---:|---|---|
-| 1 | `day-01.webp` | Bubble Tea y crepes |
-| 2 | `day-02.webp` | Foto personal |
-| 3 | `day-03.webp` | Conguitos |
-| 4 | `day-04.webp` | Collage personal |
-| 5 | `day-05.webp` | Masaje nocturno |
-| 6 | `day-06.webp` | Foto de la montaña |
-| 7 | `day-07.webp` | Comida japonesa |
-| 8 | `day-08.webp` | Antena entre la niebla |
-| 9 | `day-09.webp` | Chocolates con fresa |
-| 10 | `day-10.webp` | Foto personal nocturna |
-| 11 | `day-11.webp` | Crepes caseros |
-| 12 | `day-12.webp` | Recuerdo de la frase |
-| 13 | `day-13.webp` | Nunchuk de Wii |
-| 14 | `day-14.webp` | Foto personal Memories |
-| 15 | `day-15.webp` | Ruleta de maquillaje |
-| 16 | `day-16.webp` | Recuerdo de Stardew Valley |
-| 17 | `day-17.webp` | Boo Basket |
-| 20 | `day-20.webp` | Botella de Jagger |
-| 21 | `day-21.webp` | Noche de película y libros |
-| 24 | `day-24.webp` | Barcelona y Sagrada Família |
+## Cuatro recuerdos añadidos ahora
 
-Los días 18, 19, 22 y 23 quedan disponibles para más fotografías.
+| Archivo | Recuerdo |
+|---|---|
+| `day-18.webp` | Dos rosas rojas |
+| `day-19.webp` | Selfie de la pareja en el espejo |
+| `day-22.webp` | Foto de ambos en el espejo |
+| `day-23.webp` | Instalación iluminada de El Principito |
 
-## Instalación
+Los archivos están preparados en pixel art acogedor inspirado en Stardew Valley, manteniendo las escenas reconocibles.
 
-Extrae `CalendarIO-assets-completo.zip` en la carpeta principal del proyecto, junto a `index.html`. Debe combinarse con la carpeta `assets` existente.
+## Instalar
 
-## Añadir o sustituir imágenes
+Extrae `CalendarIO-assets-completos-24-dias.zip` en la raíz del proyecto, junto a `index.html`, y combina la carpeta `assets`.
 
-Puedes poner JPG, PNG, WEBP o JPEG con el patrón `day-XX`. El calendario muestra la imagen cuando existe. Si falta, mantiene el contenido y la presentación de texto.
+## Sustituir o añadir imágenes
 
-Las imágenes personales se quedan en la copia local. No las subas al repositorio público.
+Puedes reemplazar cualquier `day-XX.webp` por una imagen propia con el mismo nombre. También se admiten JPG, PNG y JPEG si mantienes el número del día.
+
+El repositorio GitHub es público y las imágenes personales están excluidas de Git mediante `.gitignore`. Manténlas en tu copia local.
