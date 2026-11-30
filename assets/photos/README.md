@@ -17,7 +17,7 @@ Cuando prepares el paquete para Lara, copia aquí los archivos con estos nombres
 | `dia-16.jpg` | Recuerdo del día 16 |
 | `boo-basket.jpg` | Imagen prototípica del Boo Basket |
 | `dia-18.jpg` | Recuerdo del día 18 |
-| `dia-20.jpg` | Recuerdo del día 20 |
+| `dia-19.jpg` | Recuerdo del día 19 |
 | `dia-22.jpg` | Recuerdo del día 22 |
 | `dia-23.jpg`, `dia-23-2.jpg`, `dia-23-3.jpg` | Recopilación final del día 23 |
 
