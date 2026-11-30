@@ -120,9 +120,20 @@
       button.style.setProperty("--card-x", (index % 6) * 20 + "%");
       button.style.setProperty("--card-y", Math.floor(index / 6) * (100 / 3) + "%");
       button.setAttribute("aria-label", "Día " + item.day + (unlocked ? (opened ? ", volver a ver" : ", abrir carta") : ", carta bloqueada"));
+      var dayLabel = String(item.day).padStart(2, "0");
       button.innerHTML =
-        '<span class="card-state">' + (opened ? "DESCUBIERTA" : (unlocked ? "ABRIR" : "BLOQUEADA")) + '</span>' +
-        (item.type === "photo" ? '<span class="card-type">♥ RECUERDO</span>' : (item.type === "final" ? '<span class="card-type">✦ FINAL</span>' : '<span class="card-type">✧ SORPRESA</span>'));
+        '<span class="card-number">' + dayLabel + '</span>' +
+        (opened ? '<span class="card-opened" aria-hidden="true">♥</span>' : '');
+
+      var cardImage = document.createElement("img");
+      cardImage.className = "card-art";
+      cardImage.alt = "";
+      cardImage.draggable = false;
+      cardImage.src = "assets/cards/portraits/card-" + dayLabel + ".webp";
+      cardImage.addEventListener("error", function () {
+        cardImage.style.display = "none";
+      }, { once: true });
+      button.appendChild(cardImage);
 
       if (unlocked) {
         button.addEventListener("click", function () { openDay(item.day); });
@@ -275,6 +286,16 @@
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !modalBackdrop.hidden) closeModal();
   });
+
+  var heroImage = document.querySelector(".hero-scene");
+  if (heroImage) {
+    heroImage.addEventListener("error", function () {
+      if (heroImage.dataset.fallbackApplied !== "1") {
+        heroImage.dataset.fallbackApplied = "1";
+        heroImage.src = "assets/images/cozy-winter.svg";
+      }
+    }, { once: true });
+  }
 
   if (devMode) {
     devToolbar.hidden = false;
