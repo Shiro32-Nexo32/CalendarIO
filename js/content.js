@@ -20,12 +20,12 @@ window.CALENDAR_CONTENT = {
     { day: 15, type: "roulette", image: "assets/day-images/day-15.webp", title: "Ruleta de maquillaje", kicker: "UNA SORPRESA", body: "Una ruleta de productos de maquillaje. El premio está preparado: un eyeliner.", symbol: "✧", tone: "plum", tag: "RULETA DE MAQUILLAJE" },
     { day: 16, type: "photo", image: "assets/day-images/day-16.webp", title: "Un recuerdo nuestro", kicker: "DÍA 16", body: "Una foto o un recuerdo de nosotros." },
     { day: 17, type: "gift", image: "assets/day-images/day-17.webp", title: "Boo Basket", kicker: "UN REGALO PARA TI", body: "Un Boo Basket.", symbol: "♡", tone: "berry", tag: "BOO BASKET" },
-    { day: 18, type: "photo", title: "Un recuerdo nuestro", kicker: "DÍA 18", body: "Una foto o un recuerdo de nosotros." },
-    { day: 19, type: "photo", title: "Un recuerdo nuestro", kicker: "DÍA 19", body: "Una foto o un recuerdo de nosotros." },
+    { day: 18, type: "photo", image: "assets/day-images/day-18.webp", title: "Un recuerdo nuestro", kicker: "DÍA 18", body: "Una foto o un recuerdo de nosotros." },
+    { day: 19, type: "photo", image: "assets/day-images/day-19.webp", title: "Un recuerdo nuestro", kicker: "DÍA 19", body: "Una foto o un recuerdo de nosotros." },
     { day: 20, type: "gift", image: "assets/day-images/day-20.webp", title: "Una botella de Jagger", kicker: "UN REGALO", body: "Una botella de Jagger.", symbol: "♦", tone: "dark", tag: "JAGGER" },
     { day: 21, type: "gift", image: "assets/day-images/day-21.webp", title: "Harry Potter", kicker: "UN PLAN JUNTOS", body: "Ver alguna peli de Harry Potter, no todas, alguna.", symbol: "✦", tone: "blue", tag: "HARRY POTTER" },
-    { day: 22, type: "photo", title: "Un recuerdo nuestro", kicker: "DÍA 22", body: "Una foto o un recuerdo de nosotros." },
-    { day: 23, type: "photo", title: "Fotos juntos o recuerdos", kicker: "DÍA 23", body: "Fotos juntos o recuerdos.", gallery: true },
+    { day: 22, type: "photo", image: "assets/day-images/day-22.webp", title: "Un recuerdo nuestro", kicker: "DÍA 22", body: "Una foto o un recuerdo de nosotros." },
+    { day: 23, type: "photo", image: "assets/day-images/day-23.webp", title: "Fotos juntos o recuerdos", kicker: "DÍA 23", body: "Fotos juntos o recuerdos.", gallery: true },
     { day: 24, type: "final", image: "assets/day-images/day-24.webp", title: "Plan navideño en Barcelona", kicker: "UN PLAN JUNTOS", body: "Pasar por Passeig de Gràcia, ver las luces, ir a la Sagrada Família, cenar japonés y volver. Este plan reúne la invitación al Bubble Tea + Crepes y el vale del Japo.", symbol: "✦", tone: "gold", tag: "PLAN NAVIDEÑO" }
   ]
 };
