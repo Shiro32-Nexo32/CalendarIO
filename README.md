@@ -2,28 +2,21 @@
 
 Calendario de Adviento local, sin API ni alojamiento web.
 
-## Instalar los recursos completos
-Descarga el repositorio y, por separado, `CalendarIO-assets-completo.zip`. Extrae el segundo ZIP en la carpeta principal del proyecto, junto a `index.html`, y combina la carpeta `assets` existente.
+## Instalar recursos completos
+Descarga el repositorio y el paquete local `CalendarIO-assets-completos-24-dias.zip`. Extrae el segundo ZIP en la raíz del proyecto, junto a `index.html`, y combina la carpeta `assets` existente.
 
-Este paquete incorpora:
-- 24 cartas exteriores y escenario principal del calendario.
-- 12 ilustraciones pixel art de regalos y experiencias.
-- 8 recuerdos personales transformados a pixel art.
-
-Las ilustraciones de regalo aparecen dentro de la ventana modal al abrir el día correspondiente. Por ejemplo, el día 20 muestra la botella de Jagger, no el icono decorativo genérico.
+El paquete incluye:
+- 24 ilustraciones interiores, una para cada día.
+- 24 cartas exteriores y la escena principal.
+- Los recuerdos personales transformados para los días 2, 4, 6, 8, 10, 12, 14, 16, 18, 19, 22 y 23.
 
 ## Abrir
 1. Descarga el repositorio con **Code → Download ZIP**.
-2. Descarga `CalendarIO-assets-completo.zip`.
-3. Extrae ambos ZIP en carpetas separadas.
-4. Copia la carpeta `assets` del paquete de recursos en la raíz del proyecto y acepta combinarla con la carpeta `assets` existente.
-5. Abre `index-dev.html` para probar las 24 cartas.
-
-## Imágenes personales y regalos
-Las imágenes se guardan en `assets/day-images/day-XX.webp`. La lista completa está en `assets/day-images/README.md`. Si una imagen existe, se muestra dentro del modal; el icono genérico se oculta. Si no existe, la página mantiene el contenido textual.
+2. Descarga y extrae `CalendarIO-assets-completos-24-dias.zip` en la raíz del proyecto.
+3. Abre `index-dev.html` para probar las 24 cartas o `index.html` para el calendario normal.
 
 ## Música
-Coloca el MP3 en `assets/audio/christmas-bells.mp3`.
+Coloca tu MP3 en `assets/audio/christmas-bells.mp3`. El paquete incluye la carpeta de audio y sus instrucciones, pero no la pista.
 
 ## Privacidad
 El repositorio GitHub es público. Las imágenes personales y el MP3 están excluidos de Git mediante `.gitignore`. Mantén esos archivos en tu copia local, no los subas al repositorio.
