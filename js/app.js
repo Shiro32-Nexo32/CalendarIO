@@ -117,8 +117,8 @@
       button.className = classes.join(" ");
       button.type = "button";
       button.disabled = !unlocked;
-      button.style.setProperty("--card-col", String(index % 6));
-      button.style.setProperty("--card-row", String(Math.floor(index / 6)));
+      button.style.setProperty("--card-x", (index % 6) * 20 + "%");
+      button.style.setProperty("--card-y", Math.floor(index / 6) * (100 / 3) + "%");
       button.setAttribute("aria-label", "Día " + item.day + (unlocked ? (opened ? ", volver a ver" : ", abrir carta") : ", carta bloqueada"));
       button.innerHTML =
         '<span class="card-state">' + (opened ? "DESCUBIERTA" : (unlocked ? "ABRIR" : "BLOQUEADA")) + '</span>' +
