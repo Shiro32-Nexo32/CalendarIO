@@ -1,31 +1,36 @@
-# Imágenes opcionales de los 24 días
+# Imágenes personales de cada día
 
-La página busca automáticamente una imagen dentro de esta carpeta al abrir cada sorpresa:
+Estas imágenes aparecen **dentro de la ventana que se abre al pulsar una carta**, no en la portada ni en los retratos exteriores.
 
-- Día 1: `day-01.jpg`, `day-01.png`, `day-01.webp` o `day-01.jpeg`
-- Día 2: `day-02.jpg`, etc.
-- …
-- Día 24: `day-24.jpg`, etc.
+## Ocho fotos adaptadas ya preparadas
 
-Se admiten JPG, PNG, WEBP y JPEG. Si encuentra una imagen, se muestra **dentro de la ventana de la sorpresa**. Si no encuentra ninguna, desaparece el espacio de imagen y se conserva el título y el texto del día. Puedes poner imágenes en todos los días o solo en algunos.
+Extrae el paquete `CalendarIO-personal-day-images.zip` dentro de la carpeta principal del proyecto (la misma donde está `index.html`). El ZIP contiene la ruta completa `assets/day-images/`.
 
-## Ocho recuerdos ya adaptados
+Los archivos deben quedar exactamente así:
 
-El paquete local `CalendarIO-personal-day-images.zip` incluye estas imágenes preparadas a partir de las fotos compartidas en el chat:
+- `assets/day-images/day-02.webp`
+- `assets/day-images/day-04.webp`
+- `assets/day-images/day-06.webp`
+- `assets/day-images/day-08.webp`
+- `assets/day-images/day-10.webp`
+- `assets/day-images/day-12.webp`
+- `assets/day-images/day-14.webp`
+- `assets/day-images/day-16.webp`
 
-| Archivo | Recuerdo |
-|---|---|
-| `day-02.webp` | Selfie en el espejo, 10 meses |
-| `day-04.webp` | Collage de recuerdos del primer aniversario |
-| `day-06.webp` | Beso en la montaña, 2 años |
-| `day-08.webp` | Antena entre la niebla |
-| `day-10.webp` | Abrazo nocturno bajo las luces |
-| `day-12.webp` | Frase y manos |
-| `day-14.webp` | Retrato con vestido negro, Memories |
-| `day-16.webp` | Recuerdo relacionado con Stardew Valley |
+En `js/content.js` estos ocho días también tienen declarada su ruta exacta.
 
-Para instalarlas, extrae el ZIP en la carpeta principal del proyecto (junto a `index.html`) y permite combinar `assets/day-images/`.
+## Otras imágenes opcionales
 
-## Privacidad
+Puedes añadir imágenes a cualquier otro día usando el patrón `day-01.webp` hasta `day-24.webp`. Se admiten WEBP, JPG, PNG y JPEG. Si la imagen no existe, la carta conserva su título, texto y decoración sin dejar un marco roto.
 
-Este repositorio es público. La carpeta `assets/day-images/*` está excluida de Git mediante `.gitignore`. Mantén las fotos en tu copia local y no las subas al repositorio público.
+## Comprobación si una foto no aparece
+
+Asegúrate de que la ruta no haya quedado duplicada. Correcto:
+
+`CalendarIO/assets/day-images/day-02.webp`
+
+Incorrecto:
+
+`CalendarIO/assets/day-images/assets/day-images/day-02.webp`
+
+Las fotos personales están excluidas de Git porque el repositorio es público. Manténlas en tu copia local.
