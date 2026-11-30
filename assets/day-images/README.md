@@ -1,36 +1,40 @@
-# Imágenes personales de cada día
+# Imágenes dentro de cada sorpresa
 
-Estas imágenes aparecen **dentro de la ventana que se abre al pulsar una carta**, no en la portada ni en los retratos exteriores.
+Cada imagen aparece dentro de la ventana que se abre al pulsar una carta. No se utiliza en la portada ni en los retratos exteriores.
 
-## Ocho fotos adaptadas ya preparadas
+## Imágenes incluidas en CalendarIO-assets-completo.zip
 
-Extrae el paquete `CalendarIO-personal-day-images.zip` dentro de la carpeta principal del proyecto (la misma donde está `index.html`). El ZIP contiene la ruta completa `assets/day-images/`.
+| Día | Imagen | Contenido |
+|---:|---|---|
+| 1 | `day-01.webp` | Bubble Tea y crepes |
+| 2 | `day-02.webp` | Foto personal |
+| 3 | `day-03.webp` | Conguitos |
+| 4 | `day-04.webp` | Collage personal |
+| 5 | `day-05.webp` | Masaje nocturno |
+| 6 | `day-06.webp` | Foto de la montaña |
+| 7 | `day-07.webp` | Comida japonesa |
+| 8 | `day-08.webp` | Antena entre la niebla |
+| 9 | `day-09.webp` | Chocolates con fresa |
+| 10 | `day-10.webp` | Foto personal nocturna |
+| 11 | `day-11.webp` | Crepes caseros |
+| 12 | `day-12.webp` | Recuerdo de la frase |
+| 13 | `day-13.webp` | Nunchuk de Wii |
+| 14 | `day-14.webp` | Foto personal Memories |
+| 15 | `day-15.webp` | Ruleta de maquillaje |
+| 16 | `day-16.webp` | Recuerdo de Stardew Valley |
+| 17 | `day-17.webp` | Boo Basket |
+| 20 | `day-20.webp` | Botella de Jagger |
+| 21 | `day-21.webp` | Noche de película y libros |
+| 24 | `day-24.webp` | Barcelona y Sagrada Família |
 
-Los archivos deben quedar exactamente así:
+Los días 18, 19, 22 y 23 quedan disponibles para más fotografías.
 
-- `assets/day-images/day-02.webp`
-- `assets/day-images/day-04.webp`
-- `assets/day-images/day-06.webp`
-- `assets/day-images/day-08.webp`
-- `assets/day-images/day-10.webp`
-- `assets/day-images/day-12.webp`
-- `assets/day-images/day-14.webp`
-- `assets/day-images/day-16.webp`
+## Instalación
 
-En `js/content.js` estos ocho días también tienen declarada su ruta exacta.
+Extrae `CalendarIO-assets-completo.zip` en la carpeta principal del proyecto, junto a `index.html`. Debe combinarse con la carpeta `assets` existente.
 
-## Otras imágenes opcionales
+## Añadir o sustituir imágenes
 
-Puedes añadir imágenes a cualquier otro día usando el patrón `day-01.webp` hasta `day-24.webp`. Se admiten WEBP, JPG, PNG y JPEG. Si la imagen no existe, la carta conserva su título, texto y decoración sin dejar un marco roto.
+Puedes poner JPG, PNG, WEBP o JPEG con el patrón `day-XX`. El calendario muestra la imagen cuando existe. Si falta, mantiene el contenido y la presentación de texto.
 
-## Comprobación si una foto no aparece
-
-Asegúrate de que la ruta no haya quedado duplicada. Correcto:
-
-`CalendarIO/assets/day-images/day-02.webp`
-
-Incorrecto:
-
-`CalendarIO/assets/day-images/assets/day-images/day-02.webp`
-
-Las fotos personales están excluidas de Git porque el repositorio es público. Manténlas en tu copia local.
+Las imágenes personales se quedan en la copia local. No las subas al repositorio público.
