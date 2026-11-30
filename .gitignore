@@ -1,0 +1,9 @@
+# Fotos personales: se incorporan solo al paquete local de entrega.
+assets/photos/*
+!assets/photos/README.md
+
+# Paquetes locales y archivos del sistema.
+dist/
+*.zip
+.DS_Store
+Thumbs.db
