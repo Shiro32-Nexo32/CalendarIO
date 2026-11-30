@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="Pueblo nevado pixel art">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#293a58"/><stop offset="1" stop-color="#536b7e"/></linearGradient>
+  <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#f5e9e6"/><stop offset="1" stop-color="#c4d8d7"/></linearGradient>
+</defs>
+<rect width="960" height="420" fill="url(#sky)"/>
+<rect x="0" y="280" width="960" height="140" fill="url(#snow)"/>
+<path d="M0 284h85v-36h45v25h70v-48h42v35h78v-55h38v42h70v-28h66v36h65v-56h45v48h64v-30h66v36h68v-42h52v48h45v45H0z" fill="#a6bfc0" opacity=".72"/>
+<g fill="#e5efeb">
+ <path d="M70 245l32-52 32 52zM252 220l35-58 35 58zM680 225l36-59 36 59zM850 230l28-47 28 47z"/>
+</g>
+<g>
+ <rect x="125" y="190" width="152" height="132" fill="#70556d"/>
+ <path d="M105 198l95-83 97 83z" fill="#4a405e"/>
+ <path d="M116 195l84-75 83 75" fill="none" stroke="#e7e6df" stroke-width="12"/>
+ <rect x="157" y="232" width="35" height="42" fill="#ffd68b"/><rect x="211" y="232" width="35" height="42" fill="#ffd68b"/>
+ <path d="M150 226h49v55h-49zM204 226h49v55h-49z" fill="#493d5b" opacity=".5"/>
+ <rect x="186" y="276" width="35" height="46" fill="#473c55"/><circle cx="214" cy="300" r="3" fill="#f4c77e"/>
+ <rect x="190" y="101" width="9" height="22" fill="#d8e3db"/>
+ <path d="M185 112h19" stroke="#f5e9d3" stroke-width="5"/>
+</g>
+<g>
+ <rect x="520" y="213" width="176" height="112" fill="#8b604d"/>
+ <path d="M497 219l110-86 111 86z" fill="#65516d"/>
+ <path d="M513 214l94-72 94 72" fill="none" stroke="#e7e6df" stroke-width="12"/>
+ <rect x="545" y="246" width="38" height="42" fill="#ffd68b"/><rect x="635" y="246" width="38" height="42" fill="#ffd68b"/>
+ <rect x="595" y="265" width="35" height="60" fill="#513d4d"/>
+ <rect x="550" y="245" width="29" height="34" fill="#5d4c63" opacity=".4"/><rect x="640" y="245" width="29" height="34" fill="#5d4c63" opacity=".4"/>
+ <path d="M590 268h44" stroke="#d8c1b0" stroke-width="5"/>
+</g>
+<g>
+ <rect x="370" y="255" width="70" height="55" fill="#bd8a68"/>
+ <path d="M356 259l49-42 49 42z" fill="#65516d"/>
+ <rect x="390" y="270" width="17" height="20" fill="#ffe0a0"/><rect x="414" y="270" width="17" height="20" fill="#ffe0a0"/>
+</g>
+<g fill="#35515a">
+ <path d="M35 310l42-112 42 112z"/><path d="M52 270l25-73 27 73z"/>
+ <path d="M755 320l52-145 52 145z"/><path d="M775 266l32-91 34 91z"/>
+ <path d="M894 320l39-103 39 103z"/><path d="M910 275l23-58 24 58z"/>
+</g>
+<g fill="#edf4ed">
+ <path d="M47 278h60l-30-80zM766 265h81l-40-90zM904 280h57l-28-63z"/>
+</g>
+<g fill="#fff6df">
+ <circle cx="85" cy="57" r="3"/><circle cx="315" cy="43" r="2"/><circle cx="432" cy="82" r="3"/><circle cx="573" cy="53" r="2"/><circle cx="752" cy="73" r="3"/><circle cx="900" cy="42" r="2"/>
+ <path d="M340 101v14m-7-7h14M810 118v12m-6-6h12" stroke="#fff6df" stroke-width="3"/>
+</g>
+<path d="M0 354h960" stroke="#fff" stroke-width="8" opacity=".65"/>
+<g fill="#f7eee7" opacity=".9"><rect x="0" y="364" width="960" height="56"/><path d="M0 364h125v10H0zM180 364h200v8H180zM440 364h180v10H440zM680 364h280v9H680z" fill="#d4e3df"/></g>
+<g fill="#d3e3e0"><circle cx="85" cy="345" r="5"/><circle cx="310" cy="377" r="4"/><circle cx="470" cy="350" r="5"/><circle cx="735" cy="380" r="4"/><circle cx="870" cy="350" r="5"/></g>
+</svg>
