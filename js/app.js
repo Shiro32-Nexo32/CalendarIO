@@ -125,16 +125,6 @@
         '<span class="card-number">' + dayLabel + '</span>' +
         (opened ? '<span class="card-opened" aria-hidden="true">♥</span>' : '');
 
-      var cardImage = document.createElement("img");
-      cardImage.className = "card-art";
-      cardImage.alt = "";
-      cardImage.draggable = false;
-      cardImage.src = "assets/cards/portraits/card-" + dayLabel + ".webp";
-      cardImage.addEventListener("error", function () {
-        cardImage.style.display = "none";
-      }, { once: true });
-      button.appendChild(cardImage);
-
       if (unlocked) {
         button.addEventListener("click", function () { openDay(item.day); });
       }
