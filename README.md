@@ -11,15 +11,15 @@ Calendario de Adviento estático, cerrado y sin dependencias externas. Está hec
 - Diseño adaptable a escritorio y móvil.
 - Ruleta de maquillaje animada con resultado fijo: eyeliner.
 
-## Ejecutar
-Abre `index.html` en Opera, Chrome o Edge. No se necesita instalar nada ni tener conexión a Internet.
+## Ejecutar (Windows, recomendado)
+Haz doble clic en `start-calendar.bat`. Se abrirá el navegador en `http://127.0.0.1:8765/`. El servidor solo escucha en la propia máquina (loopback): no publica la web en Internet, no necesita conexión y no usa servicios externos. Mantén abierta la ventana de PowerShell mientras uses el calendario; ciérrala con Ctrl+C al terminar.
+
+También puedes abrir `index.html` directamente, pero el guardado del navegador con archivos `file://` puede variar según el navegador. Para una entrega fiable, usa el lanzador.
 
 El calendario está preparado para diciembre de 2026. Las puertas se habilitan según el reloj local del ordenador. Los días anteriores siguen disponibles.
 
 ## Guardado
-El progreso se guarda en el almacenamiento local del navegador y del perfil donde se abre el archivo. No se sincroniza entre equipos. No borres los datos del sitio ni uses navegación privada.
-
-Al abrir HTML directamente mediante `file://`, el almacenamiento local puede variar entre navegadores. Se debe probar en el navegador que vaya a utilizar Lara antes de entregar.
+El progreso se guarda en el almacenamiento local del navegador y del perfil donde se abre el calendario. Con el lanzador, el origen local es estable (`127.0.0.1:8765`) y el guardado funciona entre sesiones en el mismo navegador y ordenador. No se sincroniza entre equipos. No borres los datos del sitio ni uses navegación privada.
 
 ## Fotografías personales
 Las fotografías NO se guardan en este repositorio. El repositorio es público y cualquier archivo que se suba podría ser visible. Añade las fotos solo a `assets/photos/` en tu copia local. Consulta `assets/photos/README.md` para los nombres esperados.
