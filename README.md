@@ -20,13 +20,7 @@ Calendario de Adviento local, sin API, sin alojamiento web y sin dependencias ex
 No hace falta instalar nada, usar BAT, abrir PowerShell ni tener conexión a Internet.
 
 ## Modo de desarrollo
-Para probar las 24 cartas aunque aún no sea diciembre, abre el archivo con el parámetro `?dev=1`:
-
-`index.html?dev=1`
-
-En Opera puedes hacerlo abriendo la ruta local del archivo y añadiendo `?dev=1` al final. Por ejemplo:
-
-`file:///C:/Users/TU_USUARIO/Downloads/CalendarIO-main/index.html?dev=1`
+Para probar las 24 cartas aunque aún no sea diciembre, haz doble clic en `index-dev.html`. Ese archivo abre automáticamente `index.html` en modo de desarrollo. También puedes abrir manualmente `index.html?dev=1`.
 
 En este modo:
 - Las 24 cartas quedan desbloqueadas.
